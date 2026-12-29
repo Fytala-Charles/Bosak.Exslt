@@ -5,7 +5,7 @@
   <p>Living registry of feature requests and backlog items</p>
 </div>
 
-> **Living Registry** — Last updated: 2026-10-12 (**REQ-005 Implemented: sample gallery — six `samples/<module>/` pairs (legacy XSLT 1.0 idiom + modern XSLT 3.0, harness-captured outputs), `SamplesTests` reruns all 12 transforms every run (110/110), branded `samples/README.md`; static-HTML site rendering deferred. New engine quirk: a `version="1.0"` caller breaks the library's typed internals (XTTE0570) — gotcha §4.11. Also today: REQ-003 Implemented — six `xsl:package` descriptors in `src/pkg/` + package-mode case (104→110); REQ-002 Implemented — Xalan-J second corpus (30 cases); REQ-004 Accepted — `dyn:evaluate` wrapper blocked on the engine's `xsl:evaluate` context-item gap (XPDY0002), reported against core REQ-121; REQ-001 implemented earlier; REQ-006 Implemented — CI workflow green; REQ-007 and REQ-008 implemented 2026-10-06**)
+> **Living Registry** — Last updated: 2026-12-29 (**REQ-005 Implemented: sample gallery — six `samples/<module>/` pairs (legacy XSLT 1.0 idiom + modern XSLT 3.0, harness-captured outputs), `SamplesTests` reruns all 12 transforms every run (110/110), branded `samples/README.md`; static-HTML site rendering deferred. New engine quirk: a `version="1.0"` caller breaks the library's typed internals (XTTE0570) — gotcha §4.11. Also today: REQ-003 Implemented — six `xsl:package` descriptors in `src/pkg/` + package-mode case (104→110); REQ-002 Implemented — Xalan-J second corpus (30 cases); REQ-004 Accepted — `dyn:evaluate` wrapper blocked on the engine's `xsl:evaluate` context-item gap (XPDY0002), reported against core REQ-121; REQ-001 implemented earlier; REQ-006 Implemented — CI workflow green; REQ-007 and REQ-008 implemented 2026-10-06**)
 > This document tracks feature requests and backlog items for the Bosak.Exslt library. It is the single source of truth for cross-cutting work that spans modules, tests, or packaging.
 
 ---
@@ -85,6 +85,7 @@ Every request in the registry must have a matching detail section. Copy this tem
 
 | ID | Requesting Party | Summary | Motivation | Status | Target Version | Owner | Submitted |
 |----|------------------|---------|------------|--------|----------------|-------|-----------|
+| `REQ-009` | Bosak.Exslt | [Visual architecture and separate activity history](#req-009-visual-architecture) | Explain extension namespaces, module registration, dispatch and fallback when an extension is unavailable without a chronological log | Proposed | Documentation | Maintainers | 2026-12-29 |
 | `REQ-001` | `Bosak.Exslt` | Import the remaining deterministic libxslt EXSLT corpus (math, strings, sets, common, date directories) into the golden-file layout | 15 seed cases exist; the remaining deterministic cases (~60 files across 5 directories) pin the rest of the implemented surface against the reference implementation | Implemented (all acceptance criteria met 2026-10-08: corpus 73/73; REQ-002 remains Pending) | v0.1.0 | Unassigned | 2026-10-06 |
 | `REQ-002` | `Bosak.Exslt` | Import Xalan-J EXSLT tests (Apache-2.0) as the second legal corpus source | libxslt does not exercise every EXSLT semantic; Xalan-J's suite covers alternate reference behavior for divergent functions | Implemented (all acceptance criteria met 2026-10-08: 30 cases from `apache/xalan-test`, corpus 103/103) | v0.1.0 | Unassigned | 2026-10-06 |
 | `REQ-003` | `Bosak.Exslt` | Ship namespace modules as `xsl:package` artifacts consumable via `xsl:use-package`, alongside the plain import/include files | Versioned packages give consumers dependency ranges; plain files remain the primary distribution | Implemented (all acceptance criteria met 2026-10-08: six `src/pkg/` descriptors, package-mode case, corpus 104/104) | v0.2.0 | Unassigned | 2026-10-06 |
@@ -454,3 +455,17 @@ answers).
     <strong>© Fytala</strong> — Bosak.Exslt Feature Requests
   </p>
 </div>
+
+### REQ-009: Visual architecture
+
+**Proposed** · Bosak.Exslt · 29 December 2026 · Documentation only
+
+#### Scope
+
+Show extension namespaces, module registration, dispatch and fallback when an extension is unavailable. Trace a representative request from entry to result, including one refusal or recovery path. Distinguish implemented behavior from proposals using source references and decision records.
+
+#### Acceptance criteria
+
+- [ ] Keep [the architecture overview](ARCHITECTURE.md) short. Use captioned Mermaid diagrams for dependencies and runtime behavior, with stable anchors and the Fytala palette.
+- [ ] Move dated activity and qualification receipts to the project's history or implementation log. Preserve evidence and repair inbound links.
+- [ ] Link deeper design notes from the overview. Verify the diagrams against the source, render them, check local links and prevent dated activity from returning through the contributor guidance and documentation checks.
