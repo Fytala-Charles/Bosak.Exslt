@@ -2,14 +2,14 @@
   <img src="../assets/logos/fytala-logo-color-dark.svg" width="100" alt="Fytala documentation style guide">
   <br><br>
   <h1>Fytala Documentation Style Guide</h1>
-  <p>Branding, diagrams, and accessible presentation for Prime documentation</p>
+  <p>Branding, diagrams, and accessible presentation for Fytala projects</p>
 </div>
 
 ---
 
 ## Purpose
 
-This guide is the source of truth for public-facing Markdown documentation in Prime. It keeps documents recognizably Fytala while preserving readable source text and compatibility with GitHub, IDE previews, generated HTML, and PDF output.
+This guide defines shared Markdown conventions for Fytala projects. Prime maintains the versioned kit. It keeps documents recognizably Fytala while preserving readable source text and compatibility with GitHub, IDE previews, generated HTML, and PDF output.
 
 ## Document Scope
 
@@ -22,6 +22,70 @@ The full branding contract applies to these canonical documents:
 - `docs/MIGRATION.md`
 
 Internal handover notes and package-level READMEs may use a compact heading without a branded banner. They should still use clear structure, accessible images, and the Fytala palette when they contain custom diagrams.
+
+## Document Purpose and Evidence Placement
+
+Canonical documents inform readers about the project as it currently stands. They may be lengthy when that detail serves their audience. Do not use byte, word or line counts as acceptance criteria; assess purpose, clarity, navigation, accuracy and accessibility instead.
+
+| Document | Primary reader need |
+|---|---|
+| README | Purpose, current availability, getting started, build/verification and key links |
+| ROADMAP | Priorities, milestones, dependencies, exit criteria and current delivery status |
+| ARCHITECTURE | Current design, boundaries, responsibilities, dependency rules and decision links |
+| INTEGRATION | Available integration paths, configuration, practical examples and limitations |
+| FEATURE_REQUESTS | Requirement identity, scope, status and acceptance links |
+| Evidence index and reports | Observations, experiments, previews, reconciliation/review findings and validation results |
+| Agent handover | Current working state, blockers, next actions and pointers to evidence |
+| Implementation log or history archive | Chronological delivery records and superseded handover entries |
+| ADRs | Significant decisions, context, alternatives and consequences |
+
+Use existing project equivalents where available; these responsibilities do not require creating empty files or imposing one folder layout.
+
+**Reusable rule for agents, automation and reviews:** Keep README, ROADMAP, ARCHITECTURE and INTEGRATION focused on current capabilities, plans, design and usage. Do not prepend execution logs, observations, reconciliation notes, test counts or review histories. Store detailed evidence in dedicated reports and link to it. Update canonical documents only when their meaning changes. Preserve unresolved limitations and historical evidence.
+
+Give each fact one authoritative home. A canonical document may summarize a material result or limitation in its relevant section and link to supporting evidence; it must not duplicate the report's running chronology. A concise release history may describe user-visible changes and link to detailed records. Dates in release histories, specifications or examples are not inherently clutter.
+
+For long documents, organize sections around reader questions, provide a useful contents/navigation structure, explain concepts before implementation detail and keep examples close to the instructions they support. Prefer descriptive links to repeated status paragraphs. Use Mermaid when a relationship, dependency, boundary, process or state transition is clearer as a diagram. Keep diagrams focused, distinguish implemented and proposed elements, and explain their meaning in nearby prose. Follow the diagram, accessibility and renderer conventions below; essential meaning must remain available without diagram rendering.
+
+When archiving, preserve evidence provenance, unresolved findings, stable anchors and links. Label historical status so readers do not mistake it for current capability. Do not silently revise frozen reports, accepted references or governed files. Keep handovers useful for resuming work and move superseded chronology into linked history rather than growing an indefinite current-state log.
+
+Review canonical documents after an implementation step, but edit only those whose meaning changed. A successful test run or review alone normally belongs in evidence or handover records. Automated workers must follow the same placement rule; do not interpret a documentation-sync checklist as an instruction to append the same progress notice everywhere.
+
+### Visual architecture across Fytala projects
+
+Use `docs/ARCHITECTURE.md` to answer three questions at a glance. What does the system own? How does one operation work? Where does responsibility pass to another component or system?
+
+Lead with a short statement of purpose and a system context diagram. Follow one real operation from entry to result. Show the data that crosses each boundary, who owns it and what happens on refusal, cancellation or failure. Keep the essential conclusions in short captions and nearby text so the page also works without a diagram renderer.
+
+Choose the views that explain the implementation. A small library may need only a context view and a single request path.
+
+| Reader question | Useful view | What to label |
+|---|---|---|
+| Who uses the system? | Context diagram | Callers, system boundary and external services |
+| What can depend on what? | Component or package diagram | Direction of references, contracts and adapters |
+| What happens during one request? | Sequence diagram or flowchart | Calls, decisions, results and error paths |
+| What changes and who owns it? | State or data-flow diagram | Identity, mutation, lifetime, disposal and recovery |
+| Where does it run? | Deployment view | Processes, storage, trust boundaries and communication |
+
+Keep build dependencies separate from runtime call order. State what arrows mean. Give each figure a stable semantic anchor, a descriptive heading and a caption explaining the design consequence. Follow the [Mermaid conventions](#diagram-conventions) and distinguish implemented, optional, external and proposed behavior in words as well as visually. Avoid showing a proposed component as a working path. A newly scaffolded project should say which parts still await implementation.
+
+#### Keep the overview current
+
+- Edit the affected diagram and explanation in place when the implementation changes. Check names and directions against project references, entry points and tests. Link to the relevant source, contracts and architecture decision records.
+- Move detailed subsystem views into linked pages under `docs/architecture/` when the overview becomes hard to scan. Link back to the overview. Each page should answer a distinct design question.
+- Record dated deliveries, test totals, commit identifiers and release work in the existing development history or implementation log. Use `docs/DEVELOPMENT_HISTORY.md` if no activity record exists. Keep detailed measurements and qualification receipts in their original reports. Keep open proposals in the request registry or roadmap.
+- When separating a mixed document, preserve the original evidence and its provenance. Retain important anchors or repair inbound links. Identify historical material clearly and carry current constraints into the new design view.
+- Before review, render each changed diagram, inspect labels and contrast at narrow widths, and check links, anchors and captions. Automate structural checks where practical. Review clarity and accuracy without diagram quotas or word limits.
+
+**Reusable contributor rule**
+
+> Update architecture when the design changes. Illustrate the implemented path, link the evidence, and put activity in the project history. Preserve unresolved limitations. Keep the same rule in contributor instructions and automated maintenance prompts.
+
+### Adoption and Verification
+
+During adoption, reconcile project AGENTS.md files, documentation companions and automation prompts with this rule. Kit installation preserves project-owned instructions, so copying the guide alone does not repair conflicting local prompts. Existing projects adopt an explicit kit version through their normal reviewed upgrade process.
+
+Mechanical checks cover kit integrity, links, headings and renderer wiring. Human review assesses document purpose, navigation, duplication and clarity; hashes do not establish readability. Do not add arbitrary document-size gates or reject legitimate dated release notes. Visual renderer acceptance remains separate from static verification.
 
 ## Standard Header
 
@@ -173,4 +237,4 @@ Broken assets and inaccessible content may become blocking rules after the conve
 
 ---
 
-*Last updated: 2026-09-01*
+*Last updated: 2026-11-16*
