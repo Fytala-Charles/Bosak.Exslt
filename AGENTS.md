@@ -89,7 +89,7 @@ Every EXSLT function belongs to exactly one tier — this is the product's spine
 ## 6a. Documentation Style (Fytala Docs Kit)
 
 Public-facing Markdown follows the Fytala branding contract in
-`docs/DOCUMENTATION_STYLE_GUIDE.md` (the FYTALA Documentation Kit, kit v1.2.0,
+`docs/DOCUMENTATION_STYLE_GUIDE.md` (the FYTALA Documentation Kit, kit v1.4.0,
 recorded in `.fytala-docs.json`; canonical manifest in `docs-kit/manifest.json`,
 canonical assets under `assets/`, renderer settings in `.vscode/settings.json`
 and `.crossnote/`).
@@ -167,3 +167,7 @@ After **every** successful implementation step, update the following canonical d
 ---
 
 *Last updated: 08 October 2026*
+
+## Fytala architecture guidance
+
+Follow the [shared visual architecture guide](docs/DOCUMENTATION_STYLE_GUIDE.md#visual-architecture-across-fytala-projects). Show the implemented boundaries and trace a real operation through success and failure. Keep dated activity in `docs/DEVELOPMENT_HISTORY.md`. Update shared files through the kit manifest and keep project conventions separate.

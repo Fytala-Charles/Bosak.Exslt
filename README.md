@@ -183,7 +183,7 @@ training/  Self-paced XSLT 3.0 training curriculum: ten branded session lessons 
 docs/      Architecture, compatibility matrix, feature registry, style guides, ADRs
 assets/    Fytala Docs Kit brand assets (logos, CSS, brand swatches) — synced from
            the Prime docs-kit; integrity pinned in docs-kit/manifest.json
-docs-kit/  FYTALA Documentation Kit manifest (.fytala-docs.json records kit v1.2.0)
+docs-kit/  FYTALA Documentation Kit manifest (.fytala-docs.json records kit v1.4.0)
 tools/     check-docs.ps1 documentation hygiene checker
 ROADMAP.md Release stages, milestones, known limitations (repository root)
 ```

@@ -1,6 +1,6 @@
 # FYTALA Documentation Kit
 
-This directory defines the versioned contract for consistent FYTALA documentation rendering. Prime is the canonical source repository for version `1.2.0`; the manifest references authoritative files in their normal repository locations so the live renderer configuration and distributed kit cannot diverge inside Prime.
+This directory defines the versioned contract for consistent FYTALA documentation rendering. Prime is the canonical source repository for version `1.4.0`; the manifest references authoritative files in their normal repository locations so the live renderer configuration and distributed kit cannot diverge inside Prime.
 
 ## Adoption contract
 
@@ -29,3 +29,15 @@ prime-hygiene sync --repo-root .
 `init` preserves conflicting consumer files by stopping before it writes. `sync` requires an existing adoption marker and updates only manifest-governed content. Both commands merge portable workspace settings without replacing unrelated editor preferences.
 
 The renderer test is a visual acceptance fixture, not generated documentation. Exported HTML, images, and PDFs are local verification artifacts and should not be committed unless a repository explicitly publishes them.
+
+## Version 1.3.0: document purpose and readable evidence placement
+
+The shared guide now defines canonical-document responsibilities, a reusable agent/automation rule, single-source evidence placement, current-state handovers and linked history. Long documents remain valid: purpose, clarity and navigation determine quality, not size. Mermaid is encouraged where it explains relationships or behavior, with accessible prose and explicit current/proposed status.
+
+No asset, renderer setting, schema or required-file change is introduced. Existing hash/renderer checks remain mechanical checks, not readability certification. Consumers must also reconcile project-owned AGENTS.md and automation prompts; a kit sync deliberately preserves those files. Templates supplies aligned instructions for newly generated projects. Adopt this exact version explicitly and review local differences; no downstream rollout or package publication is implied.
+
+## Version 1.4.0 — Visual architecture
+
+The [shared guide](../docs/DOCUMENTATION_STYLE_GUIDE.md#visual-architecture-across-fytala-projects) now covers context, runtime flow, failure paths and ownership. Keep activity in a separate history and preserve earlier evidence. No new required kit files, asset changes or renderer settings.
+
+For existing projects, adopt 1.4.0 explicitly. Review project-owned architecture, contributor instructions and automation after adoption. A kit sync preserves those files. New Templates projects include a visual starter and a linked development history.
